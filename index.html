@@ -13,8 +13,12 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <!-- Google Fonts -->
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- نجهّز الاتصال بانستجرام بدري عشان الأكونتات تفتح أسرع -->
+    <link rel="dns-prefetch" href="https://www.instagram.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -198,6 +202,39 @@
             .hero-name-glow { text-shadow: 0 0 10px rgba(168, 85, 247, 0.7); }
         }
 
+        /* ===== قسم البرندات ===== */
+        .brands-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 2rem 1rem; max-width: 64rem; margin: 0 auto; }
+        .brand-link { width: 8rem; text-align: center; display: block; }
+        .brand-pic { position: relative; display: block; width: 6.5rem; height: 6.5rem; margin: 0 auto 0.75rem; border-radius: 50%; transition: transform 0.3s; }
+        .brand-pic > img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid rgba(168, 85, 247, 0.45); display: flex; align-items: center; justify-content: center; }
+        .brand-badge { position: absolute; bottom: 0; right: 0; width: 2rem; height: 2rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; color: #fff; background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af); border: 2px solid #0b0713; }
+        .brand-name { display: block; font-weight: 700; font-size: 0.875rem; }
+        .brand-visit { display: inline-block; margin-top: 0.5rem; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; background: rgba(168, 85, 247, 0.25); border: 1px solid rgba(168, 85, 247, 0.55); transition: background 0.3s; }
+        .brand-link:hover .brand-visit { background: #a855f7; }
+        .brand-link { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .brand-link:active .brand-pic { transform: scale(0.94); transition-duration: 0.05s; }
+        .brand-link:active .brand-visit { background: #a855f7; transition-duration: 0.05s; }
+        .brand-link:hover .brand-pic, .brand-link:focus-visible .brand-pic { transform: scale(1.07); }
+        @media (max-width: 480px) {
+            .brands-grid { gap: 1.5rem 0.25rem; }
+            .brand-link { width: 31%; }
+            .brand-pic { width: 5.25rem; height: 5.25rem; }
+            .brand-name { font-size: 0.75rem; }
+        }
+
+        /* ===== آراء العملاء: 2 فويس فوق و3 نص تحت ===== */
+        .tm-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+        @media (min-width: 768px) {
+            .tm-grid { grid-template-columns: repeat(6, 1fr); }
+            .tm-voice { grid-column: span 3; }
+            .tm-text { grid-column: span 2; }
+        }
+        .tm-voice { text-align: center; }
+        .tm-voice > img { width: 7rem; height: 7rem; border-radius: 50%; object-fit: cover; margin: 0 auto 1rem; border: 2px solid rgba(168, 85, 247, 0.45); }
+        .tm-voice .audio-waves { justify-content: center; }
+        .tm-time { min-width: 2.25rem; font-size: 0.75rem; color: #9ca3af; }
+
+
         /* تقليل الحركة لمن يفضل ذلك */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
@@ -233,6 +270,7 @@
                 <a href="#hero" class="hover:text-premiumPurp px-3 py-2 transition-colors">الرئيسية</a>
                 <a href="#about" class="hover:text-premiumPurp px-3 py-2 transition-colors">عنّي</a>
                 <a href="#gallery" class="hover:text-premiumPurp px-3 py-2 transition-colors">معرض الأعمال</a>
+                <a href="#brands" class="hover:text-premiumPurp px-3 py-2 transition-colors">البرندات</a>
                 <a href="#testimonials" class="hover:text-premiumPurp px-3 py-2 transition-colors">آراء العملاء</a>
                 <a href="#before-after" class="hover:text-premiumPurp px-3 py-2 transition-colors">قبل وبعد</a>
                 <a href="#workflow" class="hover:text-premiumPurp px-3 py-2 transition-colors">خطوات العمل</a>
@@ -257,6 +295,7 @@
             <a href="#hero" class="mobile-link hover:text-premiumPurp py-1 transition-colors">الرئيسية</a>
             <a href="#about" class="mobile-link hover:text-premiumPurp py-1 transition-colors">عنّي</a>
             <a href="#gallery" class="mobile-link hover:text-premiumPurp py-1 transition-colors">معرض الأعمال</a>
+            <a href="#brands" class="mobile-link hover:text-premiumPurp py-1 transition-colors">البرندات</a>
             <a href="#testimonials" class="mobile-link hover:text-premiumPurp py-1 transition-colors">آراء العملاء</a>
             <a href="#before-after" class="mobile-link hover:text-premiumPurp py-1 transition-colors">قبل وبعد</a>
             <a href="#workflow" class="mobile-link hover:text-premiumPurp py-1 transition-colors">خطوات العمل</a>
@@ -417,16 +456,97 @@
             </div>
         </section>
 
+        <!-- البرندات اللي اشتغلت معاها -->
+        <section id="brands" class="py-20 md:py-32 px-4 md:px-6 max-w-7xl mx-auto relative">
+            <div class="text-center mb-16">
+                <span class="text-premiumPurp text-xs sm:text-sm font-bold uppercase tracking-wider block mb-2">// شركاء النجاح</span>
+                <h2 class="text-2xl sm:text-3xl md:text-5xl font-black">برندات اشتغلت معاها</h2>
+            </div>
+            <div class="brands-grid">
+                <a class="brand-link" href="https://www.instagram.com/drkareemali/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-kareem.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">د. كريم علي</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/larovie/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-larovie.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">Larovié</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/volkswagenbgtauto/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-volkswagen.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">Volkswagen BGT Auto</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/gmobilestore.eg/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-gmobile.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">G Mobile</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/ayacosmetics_official/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-aya.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">AYA Cosmetics</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/physicsacademy.booklet/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-physics.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">Physics Academy</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+                <a class="brand-link" href="https://www.instagram.com/malakkelnawawyy/" target="_blank" rel="noopener">
+                    <span class="brand-pic"><img src="brand-malak.webp" alt="" width="240" height="240" loading="lazy"><span class="brand-badge"><i class="fa-brands fa-instagram"></i></span></span>
+                    <span class="brand-name">ملك النواوي</span>
+                    <span class="brand-visit">زور الأكونت</span>
+                </a>
+            </div>
+        </section>
+
         <!-- الصفحة 4: بعض من العملاء (Testimonials) -->
         <section id="testimonials" class="py-20 md:py-32 px-4 md:px-6 max-w-7xl mx-auto relative">
             <div class="text-center mb-16">
-                <span class="text-premiumPurp text-xs sm:text-sm font-bold uppercase tracking-wider block mb-2">// بعض من العملاء</span>
-                <h2 class="text-2xl sm:text-3xl md:text-5xl font-black">بعض من العملاء</h2>
+                <span class="text-premiumPurp text-xs sm:text-sm font-bold uppercase tracking-wider block mb-2">// آراء العملاء</span>
+                <h2 class="text-2xl sm:text-3xl md:text-5xl font-black">اسمع رأي عملائي</h2>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="tm-grid">
+                <div class="glass-card p-6 rounded-2xl tm-voice">
+                    <img src="brand-larovie.webp" alt="" width="240" height="240" loading="lazy">
+                    <h4 class="font-bold text-sm mb-4">Larovié</h4>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <button class="audio-toggle-btn w-10 h-10 rounded-full bg-premiumPurp flex items-center justify-center hover:scale-105 transition-all text-sm" data-voice="voice-larovie.mp3" aria-label="شغّل رأي Larovié">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <div class="flex space-x-1 space-x-reverse items-center flex-grow mx-3 audio-waves">
+                            <div class="w-1 h-4 bg-purple-500 rounded-full"></div>
+                            <div class="w-1 h-8 bg-purple-400 rounded-full"></div>
+                            <div class="w-1 h-6 bg-purple-500 rounded-full"></div>
+                            <div class="w-1 h-9 bg-indigo-500 rounded-full"></div>
+                            <div class="w-1 h-5 bg-indigo-400 rounded-full"></div>
+                        </div>
+                        <span class="tm-time" dir="ltr">0:15</span>
+                    </div>
+                </div>
+
+                <div class="glass-card p-6 rounded-2xl tm-voice">
+                    <img src="brand-malak.webp" alt="" width="240" height="240" loading="lazy">
+                    <h4 class="font-bold text-sm mb-4">ملك النواوي</h4>
+                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
+                        <button class="audio-toggle-btn w-10 h-10 rounded-full bg-premiumPurp flex items-center justify-center hover:scale-105 transition-all text-sm" data-voice="voice-malak.mp3" aria-label="شغّل رأي ملك النواوي">
+                            <i class="fa-solid fa-play"></i>
+                        </button>
+                        <div class="flex space-x-1 space-x-reverse items-center flex-grow mx-3 audio-waves">
+                            <div class="w-1 h-4 bg-purple-500 rounded-full"></div>
+                            <div class="w-1 h-8 bg-purple-400 rounded-full"></div>
+                            <div class="w-1 h-6 bg-purple-500 rounded-full"></div>
+                            <div class="w-1 h-9 bg-indigo-500 rounded-full"></div>
+                            <div class="w-1 h-5 bg-indigo-400 rounded-full"></div>
+                        </div>
+                        <span class="tm-time" dir="ltr">0:07</span>
+                    </div>
+                </div>
+
                 <!-- 1. عماد أفندي -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                <div class="glass-card p-6 rounded-2xl tm-text">
                     <div>
                         <div class="flex items-center space-x-3 space-x-reverse mb-4">
                             <div class="w-12 h-12 rounded-full bg-premiumPurp/20 flex items-center justify-center font-black">ع</div>
@@ -439,23 +559,10 @@
                             "عمل ممتاز ورائع جداً. دقة عمر في مطابقة الإيقاع الصوتي مع اللقطات والانتقالات تزيد من روعة وحماس المشاهد من أول ثانية!"
                         </p>
                     </div>
-                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
-                        <button class="audio-toggle-btn w-10 h-10 rounded-full bg-premiumPurp flex items-center justify-center hover:scale-105 transition-all text-sm">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                        <div class="flex space-x-1 space-x-reverse items-center flex-grow mx-3 audio-waves">
-                            <div class="w-1 h-4 bg-purple-500 rounded-full"></div>
-                            <div class="w-1 h-8 bg-purple-400 rounded-full"></div>
-                            <div class="w-1 h-6 bg-purple-500 rounded-full"></div>
-                            <div class="w-1 h-9 bg-indigo-500 rounded-full"></div>
-                            <div class="w-1 h-5 bg-indigo-400 rounded-full"></div>
-                        </div>
-                        <span class="text-[10px] text-gray-500">0:12</span>
-                    </div>
                 </div>
 
                 <!-- 2. مدرس فيزياء Physics Academy -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                <div class="glass-card p-6 rounded-2xl tm-text">
                     <div>
                         <div class="flex items-center space-x-3 space-x-reverse mb-4">
                             <div class="w-12 h-12 rounded-full bg-premiumIndigo/20 flex items-center justify-center font-black">P</div>
@@ -468,43 +575,11 @@
                             "المقاطع البصرية والتحريكات الفيزيائية التي صممها عمر سهّلت وصول المعلومة للطلاب بطريقة احترافية ومشوقة للغاية!"
                         </p>
                     </div>
-                    <div class="bg-black/40 rounded-xl p-3 border border-white/5 text-xs text-green-400 flex items-center justify-between">
-                        <span><i class="fa-brands fa-whatsapp text-lg ml-2"></i> "حققنا أعلى نسبة بقاء ومتابعة للطلاب بالدروس..."</span>
-                        <i class="fa-solid fa-check-double text-blue-400"></i>
-                    </div>
                 </div>
 
-                <!-- 3. براند لاروفي للمنتجات لاروفي -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-6">
-                    <div>
-                        <div class="flex items-center space-x-3 space-x-reverse mb-4">
-                            <div class="w-12 h-12 rounded-full bg-teal-500/20 flex items-center justify-center font-black">ل</div>
-                            <div>
-                                <h4 class="font-bold text-sm">براند لاروفي (Larovi)</h4>
-                                <span class="text-xs text-gray-400">مستحضرات تجميل ومنتجات فاخرة</span>
-                            </div>
-                        </div>
-                        <p class="text-gray-300 text-sm leading-relaxed">
-                            "ألوان إعلانات المنتجات كانت مبهرة وجذابة للغاية. المونتاج المتناسق مع الهوية البصرية ساهم بقوة في زيادة مبيعاتنا وتثبيت علامتنا التجارية."
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/5 flex items-center justify-between">
-                        <button class="audio-toggle-btn w-10 h-10 rounded-full bg-premiumPurp flex items-center justify-center hover:scale-105 transition-all text-sm">
-                            <i class="fa-solid fa-play"></i>
-                        </button>
-                        <div class="flex space-x-1 space-x-reverse items-center flex-grow mx-3 audio-waves">
-                            <div class="w-1 h-3 bg-purple-500 rounded-full"></div>
-                            <div class="w-1 h-7 bg-purple-400 rounded-full"></div>
-                            <div class="w-1 h-5 bg-purple-500 rounded-full"></div>
-                            <div class="w-1 h-8 bg-indigo-500 rounded-full"></div>
-                            <div class="w-1 h-4 bg-indigo-400 rounded-full"></div>
-                        </div>
-                        <span class="text-[10px] text-gray-500">0:21</span>
-                    </div>
-                </div>
 
                 <!-- 4. دكتور الأسنان -->
-                <div class="glass-card p-6 rounded-2xl flex flex-col justify-between space-y-6">
+                <div class="glass-card p-6 rounded-2xl tm-text">
                     <div>
                         <div class="flex items-center space-x-3 space-x-reverse mb-4">
                             <div class="w-12 h-12 rounded-full bg-orange-500/20 flex items-center justify-center font-black">د</div>
@@ -516,10 +591,6 @@
                         <p class="text-gray-300 text-sm leading-relaxed">
                             "رقي في التعامل، سرعة والتزام بالوقت، مع أداء مونتاج مريح جداً للعين وممتع لمرضى ومتابعي العيادة. ننصح بالعمل معه بلا شك."
                         </p>
-                    </div>
-                    <div class="bg-black/40 rounded-xl p-3 border border-white/5 text-xs text-green-400 flex items-center justify-between">
-                        <span><i class="fa-brands fa-whatsapp text-lg ml-2"></i> "عمل فني غاية في الرقي ومناسب للجميع..."</span>
-                        <i class="fa-solid fa-check-double text-blue-400"></i>
                     </div>
                 </div>
             </div>
@@ -654,7 +725,7 @@
                     <a href="https://wa.me/201149865999" target="_blank" class="magnetic w-16 h-16 rounded-full glass-card flex items-center justify-center text-xl text-green-400 hover:bg-green-500/10 transition-colors" title="واتساب مباشر">
                         <i class="fa-brands fa-whatsapp text-2xl"></i>
                     </a>
-                    <a href="https://www.instagram.com/omardesoky_/" target="_blank" class="magnetic w-16 h-16 rounded-full glass-card flex items-center justify-center text-xl text-pink-400 hover:bg-pink-500/10 transition-colors" title="انستجرام عمر">
+                    <a href="https://www.instagram.com/_eldesokyy/" target="_blank" class="magnetic w-16 h-16 rounded-full glass-card flex items-center justify-center text-xl text-pink-400 hover:bg-pink-500/10 transition-colors" title="انستجرام عمر">
                         <i class="fa-brands fa-instagram text-2xl"></i>
                     </a>
                     <a href="tel:+201149865999" class="magnetic w-16 h-16 rounded-full glass-card flex items-center justify-center text-xl text-blue-400 hover:bg-blue-500/10 transition-colors" title="اتصال مباشر">
@@ -696,10 +767,12 @@
         const ring = document.getElementById('cursorRing');
 
         if (window.innerWidth > 1024) {
+            const dotX = gsap.quickTo(dot, "x", { duration: 0.05 }), dotY = gsap.quickTo(dot, "y", { duration: 0.05 });
+            const ringX = gsap.quickTo(ring, "x", { duration: 0.25, ease: "power2.out" }), ringY = gsap.quickTo(ring, "y", { duration: 0.25, ease: "power2.out" });
             window.addEventListener('mousemove', (e) => {
-                gsap.to(dot, { x: e.clientX, y: e.clientY, duration: 0.05 });
-                gsap.to(ring, { x: e.clientX, y: e.clientY, duration: 0.25, ease: "power2.out" });
-            });
+                dotX(e.clientX); dotY(e.clientY);
+                ringX(e.clientX); ringY(e.clientY);
+            }, { passive: true });
 
             document.querySelectorAll('a, button, .interactive-card, .magnetic, .filter-btn, .interactive-reel-card').forEach(elem => {
                 elem.addEventListener('mouseenter', () => {
@@ -954,7 +1027,7 @@
             const c = CATS[v.category] || { label: v.category, color: 'text-premiumPurp', bg: 'bg-purple-900/10' };
             return `<div class="w-[220px] aspect-[9/16] glass-card rounded-2xl overflow-hidden p-1 interactive-reel-card flex-shrink-0" data-category="${v.category}">
                 <div class="w-full h-full ${c.bg} rounded-xl relative overflow-hidden">
-                    <video class="w-full h-full object-cover" loop muted playsinline preload="none" poster="${v.file}-poster.webp"
+                    <video class="w-full h-full object-cover" loop muted playsinline preload="none" data-poster="${v.file}-poster.webp"
                         src="${v.file}-preview.mp4" data-preview="${v.file}-preview.mp4" data-full="${v.file}.mp4"></video>
                     <span class="absolute bottom-4 right-4 text-[10px] bg-black/70 px-2 py-1 rounded-md font-bold ${c.color}">${c.label}</span>
                 </div>
@@ -996,7 +1069,9 @@
         const originalContent2 = track2.innerHTML;
 
         // عدد النسخ يتحسب حسب عدد الفيديوهات وعرض الشاشة (عشان مايبقاش فيه فراغ لو الفيديوهات قليلة)
-        const copiesFor = (count) => count ? Math.max(2, Math.ceil((Math.max(window.innerWidth, 1920) * 1.2) / (count * 140)) + 1) : 0;
+        const maxScreen = Math.max(window.innerWidth, screen.width, screen.height);
+        const cardWidth = Math.min(220, Math.max(140, maxScreen * 0.4));
+        const copiesFor = (count) => count ? Math.max(2, Math.ceil((maxScreen * 1.1) / (count * cardWidth)) + 1) : 0;
         track1.innerHTML = originalContent1.repeat(copiesFor(originalCount1));
         track2.innerHTML = originalContent2.repeat(copiesFor(originalCount2));
 
@@ -1005,6 +1080,7 @@
         const initMarqueeAnimations = () => {
             if (tweenTrack1) tweenTrack1.kill();
             if (tweenTrack2) tweenTrack2.kill();
+            tweenTrack1 = tweenTrack2 = null;
             gsap.set([track1, track2], { x: 0 });
             if (!originalCount1 || !originalCount2) return;
             const singleSetWidth1 = track1.children[originalCount1].offsetLeft - track1.children[0].offsetLeft;
@@ -1028,7 +1104,31 @@
             });
         };
 
-        window.addEventListener('load', initMarqueeAnimations);
+        window.addEventListener('load', () => { initMarqueeAnimations(); watchMarquee(); });
+
+        // الشريط بيتحرك بس وهو قدام الزائر (عشان الموبايل يفضل خفيف في باقي الصفحة)
+        const watchMarquee = () => new IntersectionObserver(([entry]) => {
+            if (!tweenTrack1 || !tweenTrack2) return;
+            if (entry.isIntersecting) {
+                tweenTrack1.play();
+                tweenTrack2.play();
+            } else {
+                tweenTrack1.pause();
+                tweenTrack2.pause();
+            }
+        }, { rootMargin: '150px 0px' }).observe(document.getElementById('cylinderContainers'));
+
+        // صور الفيديوهات بتتحمّل لما الزائر يقرب من المعرض مش من أول ثانية
+        const posterObserver = new IntersectionObserver((entries) => {
+            if (!entries.some(e => e.isIntersecting)) return;
+            posterObserver.disconnect();
+            document.querySelectorAll('#gallery video[data-poster]').forEach(v => { v.poster = v.dataset.poster; });
+            originalUniqueCards.forEach(card => {
+                const v = card.querySelector('video');
+                v.poster = v.dataset.poster;
+            });
+        }, { rootMargin: '1500px 0px' });
+        posterObserver.observe(document.getElementById('gallery'));
 
         // إعادة حساب المسارات عند تغيير المقاس أو لف الموبايل
         let resizeTimer, lastWidth = window.innerWidth;
@@ -1321,36 +1421,72 @@
             });
         });
 
-        // 8. تشغيل تفاعلات الموجات الصوتية بصفحة آراء العملاء
-        const audioButtons = document.querySelectorAll('.audio-toggle-btn');
-        audioButtons.forEach(btn => {
+        // 8. فويسات العملاء: تشغيل الصوت الحقيقي (فويس واحد بس في نفس الوقت) مع كتم موسيقى الموقع لحد ما الفويس يخلص
+        let activeVoice = null;
+        const stopVoice = () => {
+            if (!activeVoice) return;
+            const { btn, audio, waves, time, total } = activeVoice;
+            activeVoice = null;
+            audio.pause();
+            audio.currentTime = 0;
+            time.textContent = total;
+            btn.querySelector('i').classList.replace('fa-pause', 'fa-play');
+            waves.forEach(wave => {
+                gsap.killTweensOf(wave);
+                gsap.to(wave, { scaleY: 1, duration: 0.3 });
+            });
+            bgMusic.muted = false;
+        };
+        document.querySelectorAll('.audio-toggle-btn').forEach(btn => {
+            const time = btn.parentElement.querySelector('.tm-time');
+            const total = time.textContent;
+            const waves = btn.parentElement.querySelectorAll('.audio-waves div');
+            let audio = null;
             btn.addEventListener('click', () => {
-                const waves = btn.parentElement.querySelectorAll('.audio-waves div');
-                const icon = btn.querySelector('i');
-
-                if (icon.classList.contains('fa-play')) {
-                    icon.classList.remove('fa-play');
-                    icon.classList.add('fa-pause');
-                    
-                    waves.forEach((wave, i) => {
-                        gsap.to(wave, {
-                            scaleY: "random(0.3, 2.2)",
-                            repeat: -1,
-                            yoyo: true,
-                            duration: 0.2 + (i * 0.05),
-                            ease: "power1.inOut"
-                        });
-                    });
-                } else {
-                    icon.classList.remove('fa-pause');
-                    icon.classList.add('fa-play');
-                    
-                    waves.forEach(wave => {
-                        gsap.killTweensOf(wave);
-                        gsap.to(wave, { scaleY: 1, duration: 0.3 });
+                if (activeVoice && activeVoice.btn === btn) { stopVoice(); return; }
+                stopVoice();
+                if (!audio) {
+                    audio = new Audio(btn.dataset.voice);
+                    audio.addEventListener('ended', stopVoice);
+                    audio.addEventListener('timeupdate', () => {
+                        if (!activeVoice || activeVoice.btn !== btn) return;
+                        const s = Math.floor(audio.currentTime);
+                        time.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
                     });
                 }
+                activeVoice = { btn, audio, waves, time, total };
+                btn.querySelector('i').classList.replace('fa-play', 'fa-pause');
+                bgMusic.muted = true; // بيشتغل على الآيفون كمان
+                waves.forEach((wave, i) => {
+                    gsap.to(wave, { scaleY: "random(0.3, 1.6)", repeat: -1, yoyo: true, duration: 0.2 + (i * 0.05), ease: "power1.inOut" });
+                });
+                audio.play().catch(() => { if (activeVoice && activeVoice.btn === btn) stopVoice(); });
             });
+        });
+        // لو فيديو اشتغل بصوته، الفويس يقف
+        document.addEventListener('volumechange', (e) => {
+            if (e.target.tagName === 'VIDEO' && !e.target.muted) stopVoice();
+        }, true);
+
+        // تجهيز الاتصال بانستجرام لما الزائر يقرب من البرندات أو يلمس برند (قبل ما يدوس)
+        let lastWarm = 0;
+        const warmInstagram = () => {
+            if (Date.now() - lastWarm < 8000) return;
+            lastWarm = Date.now();
+            const old = document.getElementById('igWarm');
+            if (old) old.remove();
+            const link = document.createElement('link');
+            link.id = 'igWarm';
+            link.rel = 'preconnect';
+            link.href = 'https://www.instagram.com';
+            document.head.appendChild(link);
+        };
+        new IntersectionObserver((entries) => {
+            if (entries.some(e => e.isIntersecting)) warmInstagram();
+        }, { rootMargin: '600px 0px' }).observe(document.getElementById('brands'));
+        document.querySelectorAll('.brand-link').forEach(a => {
+            a.addEventListener('pointerenter', warmInstagram);
+            a.addEventListener('touchstart', warmInstagram, { passive: true });
         });
 
         // 9. تقنية Intersection Observer لإيقاف تشغيل الفيديوهات البعيدة وتصفير الفيديوهات من البداية عند ظهورها مجدداً
